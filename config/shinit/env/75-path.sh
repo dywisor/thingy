@@ -22,6 +22,9 @@ for __shinit_dir in \
     fi
 done
 
+# HOME/bin
+[ -z "${HOME-}" ] || shinit_PATH_addif "${HOME}/bin"
+
 unset -v __shinit_dir
 
 export PATH
