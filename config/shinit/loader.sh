@@ -87,10 +87,10 @@ shinit_locate_config_file() {
     set --
 
     if [ -n "${SHINIT_THINGS_LOCALDIR-}" ]; then
-        set -- "${@}" "${SHINIT_THINGS_LOCALDIR}/config/${1}"
+        set -- "${@}" "${SHINIT_THINGS_LOCALDIR}/config/${relpath}"
     fi
 
-    set -- "${@}" "${SHINIT_THINGS_BASEDIR}/config/${1}"
+    set -- "${@}" "${SHINIT_THINGS_BASEDIR}/config/${relpath}"
 
     shinit_first_file "${@}"
 }
