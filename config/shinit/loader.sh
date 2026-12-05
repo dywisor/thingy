@@ -249,9 +249,17 @@ case "${-}" in
             fi
 
             if [ "${shinit_want_fancy_ps1}" = 'true' ]; then
-                if ! shinit_load_env_from_file "${SHINIT_THINGS_BASEDIR}/config/shinit/fancy-ps1.sh"; then
-                    PS1='\[\033[01;32m\]\u@\h\[\033[01;34m\] \w \$\[\033[00m\] '
+                if [ -n "${ZSH_NAME-}" ]; then
+                    # zsh cannot deal with sh PS1, sigh
+                    PS1="%(?.%F{green}√.%F{red}%?)%f %n@%m %B%~%b %# "
                     [ ! -e /CHROOT ] || PS1="(chroot) ${PS1}"
+                    RPROMPT='%*'
+
+                else
+                    if ! shinit_load_env_from_file "${SHINIT_THINGS_BASEDIR}/config/shinit/fancy-ps1.sh"; then
+                        PS1='\[\033[01;32m\]\u@\h\[\033[01;34m\] \w \$\[\033[00m\] '
+                        [ ! -e /CHROOT ] || PS1="(chroot) ${PS1}"
+                    fi
                 fi
             fi
 
